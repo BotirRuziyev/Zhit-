@@ -1,0 +1,104 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.appointment {
+  padding-top: 180px;
+
+  @include respond(sm) {
+    padding-top: 120px;
+  }
+  &__container {
+    @media (max-width: 1500px) {
+      padding: 0;
+    }
+  }
+
+  &__inner {
+    @include flex(center, space-between, 60px);
+    padding: 60px 110px;
+    background: url("/assets/images/appointment-bg.webp") no-repeat center/cover;
+    @media (max-width: 1500px) {
+      flex-direction: column;
+      padding: 60px 20px;
+    }
+
+    @include respond(md) {
+      background: url("/assets/images/appointment-planshet-bg.webp") no-repeat
+        center/cover;
+    }
+
+    @include respond(sm) {
+      background: url("/assets/images/appointment-mobile-bg.webp") no-repeat
+        center/cover;
+      padding: 40px 20px 20px;
+      gap: 40px;
+    }
+
+    @include respond(xs) {
+      padding: 40px 10px 20px;
+    }
+  }
+
+  &__content {
+    flex: 1;
+  }
+
+  &__title {
+    margin-bottom: 20px;
+  }
+
+  &__form {
+    flex: 1;
+    max-width: 680px;
+    @media (max-width: 1500px) {
+      max-width: 100%;
+      width: 100%;
+    }
+  }
+  .form {
+    &__body {
+      @include flex(flex-start, flex-start, 40px, column);
+
+      @include respond(sm) {
+        gap: 20px;
+      }
+    }
+
+    &__row {
+      width: 100%;
+      @include flex(center, space-between, 40px);
+      @include respond(sm) {
+        flex-direction: column;
+        gap: 20px;
+      }
+    }
+
+    &__field {
+      &--phone {
+        @include flex(center, flex-start);
+        .form__input {
+          padding-left: 10px;
+        }
+      }
+    }
+
+    &__flag {
+      margin-left: 20px;
+    }
+
+    &__footer {
+      width: 100%;
+      @include flex(center, space-between, 40px);
+      @include respond(sm) {
+        flex-direction: column;
+        align-items: start;
+      }
+    }
+
+    &__button {
+      @include respond(sm) {
+        max-width: 100%;
+      }
+    }
+  }
+}

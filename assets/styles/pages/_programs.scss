@@ -1,0 +1,349 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.programs {
+  $root: &;
+
+  &-appointment {
+    margin-bottom: 120px;
+
+    @include respond(lg) {
+      margin-bottom: 80px;
+    }
+
+    @include respond(sm) {
+      margin-bottom: 100px;
+    }
+  }
+  &.programs__page {
+    padding-top: 221px;
+
+    @include respond(xl) {
+      padding-top: 206px;
+    }
+
+    @include respond(lg) {
+      padding-top: 96px;
+    }
+
+    @media (max-width: 660px) {
+      padding-top: 75px;
+    }
+
+    #{$root}__top {
+      width: calc(100% + 2px);
+      margin-left: -1px;
+      padding: 0 1px;
+      background-color: $white;
+      position: sticky;
+      top: 221px;
+
+      @include respond(xl) {
+        top: 206px;
+      }
+
+      @include respond(lg) {
+        top: 96px;
+      }
+      @media (max-width: 660px) {
+        top: 75px;
+      }
+    }
+
+    #{$root}__breadcrumbs {
+      padding: 60px 0;
+      margin-bottom: 0;
+
+      @media (max-width: 660px) {
+        padding: 40px 0;
+        margin-bottom: 0;
+      }
+
+      @include respond(sm) {
+        padding: 10px 0 40px;
+      }
+    }
+
+    #{$root}__head {
+      @include flex(center, space-between, 40px);
+      padding-bottom: 20px;
+      margin-bottom: 40px;
+
+      @media (max-width: 1500px) {
+        gap: 20px;
+      }
+
+      @include respond(xl) {
+        flex-direction: column;
+        gap: 0;
+      }
+
+      @media (max-width: 660px) {
+        margin-bottom: 40px;
+      }
+
+      @include respond(sm) {
+        padding-bottom: 10px;
+      }
+    }
+
+    #{$root}__title {
+      white-space: nowrap;
+      margin-bottom: 0;
+      transition: $transition;
+      @media (max-width: 1500px) {
+        font-size: 40px;
+      }
+
+      @include respond(xl) {
+        max-height: 98px;
+        opacity: 1;
+        overflow: hidden;
+        margin-bottom: 60px;
+        white-space: wrap;
+        transition:
+          max-height 0.4s ease,
+          opacity 0.3s ease,
+          margin 0.4s ease,
+          transform 0.4s;
+        &--hidden {
+          max-height: 0;
+          opacity: 0;
+          transform: translateY(-20px);
+          margin-top: 0;
+          margin-bottom: 0;
+          padding-top: 0;
+          padding-bottom: 0;
+        }
+      }
+
+      @media (max-width: 660px) {
+        margin-bottom: 40px;
+
+        &--hidden {
+          margin-bottom: 0;
+        }
+      }
+
+      @include respond(xs) {
+        font-size: 26px;
+      }
+    }
+
+    .filter-tabs {
+      max-width: 1010px;
+      width: 100%;
+      position: relative;
+      @include flex(center, space-between, 40px);
+
+      @media (max-width: 1500px) {
+        gap: 20px;
+      }
+
+      @include respond(xl) {
+        max-width: 100%;
+      }
+
+      @include respond(sm) {
+        flex-direction: column;
+        gap: 0;
+        max-height: 48px;
+        transition:
+          max-height 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+          gap 0.2s;
+
+        &--open {
+          max-height: 164px;
+          gap: 10px;
+        }
+      }
+
+      &__btn {
+        max-width: 100%;
+        width: 100%;
+        order: 2;
+
+        &--active {
+          background: $main-green;
+          color: $white;
+        }
+
+        @include respond(sm) {
+          @include respond(sm) {
+            height: 48px;
+            min-height: 48px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition:
+              opacity 0.2s ease,
+              transform 0.2s ease,
+              visibility 0.2s ease;
+            pointer-events: none;
+
+            &--active {
+              opacity: 1;
+              visibility: visible;
+              transform: translateY(0);
+              order: 1;
+              position: relative;
+              pointer-events: auto;
+              background: $main-green;
+              color: $white;
+            }
+          }
+        }
+      }
+
+      &--open .button {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+        position: relative;
+        pointer-events: auto;
+
+        // Tugmalar ketma-ket chiqishi uchun (delay)
+        @for $i from 1 through 5 {
+          &:nth-child(#{$i}) {
+            transition-delay: #{$i * 0.05}s;
+          }
+        }
+      }
+
+      &__arrow {
+        display: none;
+        @include respond(sm) {
+          display: block;
+          position: absolute;
+          right: 20px;
+          top: 20px;
+          width: 16px;
+          height: 9px;
+          background: url("/assets/images/icons/dropdown-arrow.svg") no-repeat
+            center;
+          transition: 0.3s;
+          pointer-events: none;
+          z-index: 5;
+        }
+      }
+
+      &--open .filter-tabs__arrow {
+        transform: rotate(-180deg);
+      }
+    }
+
+    #{$root}__grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 40px;
+
+      @media (max-width: 1400px) {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      @include respond(xl) {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      @media (max-width: 650px) {
+        grid-template-columns: repeat(1, 1fr);
+      }
+
+      @include respond(sm) {
+        gap: 20px;
+      }
+    }
+    .card-item {
+      background: $light-bg-f2;
+      border-radius: 10px;
+      @include flex(flex-start, space-between, 0, column);
+      &__image {
+        width: 100%;
+      }
+      &__img {
+        width: 100%;
+      }
+
+      &__body {
+        @include flex(stretch, space-between, 20px, column);
+        height: 100%;
+        padding: 20px;
+
+        @include respond(md) {
+          padding: 20px 10px;
+        }
+      }
+
+      &__info-header {
+        margin-bottom: 10px;
+      }
+      &__title,
+      &__price-current {
+        font-family: $font-family;
+        font-weight: 500;
+        font-size: 26px;
+        line-height: 140%;
+        color: $blk;
+
+        @include respond(xs) {
+          font-size: 20px;
+        }
+      }
+
+      &__desc,
+      &__experience {
+        display: block;
+        font-family: $font-family;
+        font-weight: 400;
+        font-size: 20px;
+        line-height: 140%;
+        color: $blk;
+        @include respond(xs) {
+          font-size: 18px;
+        }
+      }
+
+      &__experience {
+        font-weight: 500;
+
+        @include respond(xs) {
+          font-weight: 600;
+        }
+      }
+
+      &__discount {
+        width: 50px;
+        height: 20px;
+        @include flex(center, flex-end);
+        padding-right: 2px;
+        overflow: visible;
+        background: url("/assets/images/discount-bg.svg") no-repeat center;
+        background-size: 50px 20px;
+        font-family: $font-family;
+        font-weight: 500;
+        font-size: 18px;
+        line-height: 100%;
+        text-align: center;
+        color: $white;
+      }
+
+      &__footer {
+        @include flex(stretch, space-between, 10px, column);
+      }
+
+      &__price {
+        @include flex(center, flex-start, 10px);
+        &-old {
+          font-family: $font-family;
+          font-weight: 400;
+          font-size: 20px;
+          line-height: 140%;
+          color: $gray;
+        }
+      }
+
+      &__btn {
+        max-width: 100%;
+        height: 40px;
+      }
+    }
+  }
+}

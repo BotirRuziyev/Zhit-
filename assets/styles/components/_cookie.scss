@@ -1,0 +1,40 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.cookie {
+  max-width: 861px;
+  width: 100%;
+  background: $white;
+  border: 2px solid $main-green;
+  border-radius: 10px;
+  padding: 20px;
+  position: fixed;
+  bottom: 20px;
+  right: 80px;
+  z-index: 10;
+  &__container {
+  }
+
+  &__text {
+    max-width: 775px;
+    padding-right: 40px;
+    font-family: $font-family;
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 140%;
+    color: $blk;
+  }
+
+  &__link {
+    text-decoration: underline;
+    text-decoration-skip-ink: none;
+    color: $main-green;
+  }
+
+  &__close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 2;
+  }
+}

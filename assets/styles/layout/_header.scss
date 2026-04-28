@@ -1,0 +1,520 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.overlay {
+  width: 100%;
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  background: rgba(0, 0, 0, 0.7);
+  opacity: 0;
+  visibility: hidden;
+  transition: $transition;
+  z-index: 98;
+  &.open-modal {
+    opacity: 1;
+    visibility: visible;
+    z-index: 101;
+  }
+  &.is-active {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+.header {
+  width: 100%;
+  box-shadow: 0 -18px 44px 0 rgba(0, 0, 0, 0.25);
+  background: $white;
+  white-space: nowrap;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 99;
+  @include respond(lg) {
+    box-shadow: none;
+  }
+  &__top {
+    padding: 30px 0 22px;
+    border-bottom: 2px solid $gray-line;
+    @include respond(lg) {
+      background: $white;
+      padding: 20px 0 10px;
+    }
+  }
+
+  &__bottom {
+    padding: 16px 0;
+    @include respond(lg) {
+      padding: 0;
+    }
+  }
+
+  &__menu--mobile {
+    @include respond(lg) {
+      @include flex(center, space-between, 0, column);
+      max-width: 260px;
+      width: 100%;
+      height: calc(100vh - 100%);
+      position: absolute;
+      top: 100%;
+      right: -260px;
+      background: $white;
+      z-index: 99;
+      transition: $transition;
+      &.is-active {
+        right: 0;
+      }
+      .header__container {
+        @include flex(center, flex-start, 20px, column);
+        height: 100%;
+        padding: 20px;
+      }
+    }
+
+    @include respond(xs) {
+      max-width: 100%;
+      left: 100%;
+
+      &.is-active {
+        left: 0;
+      }
+    }
+
+    @include respond(sm) {
+      .header__container {
+        padding: 10px;
+      }
+    }
+  }
+
+  &__container {
+    @include flex(center, space-between, 20px);
+  }
+
+  &__left {
+    @include flex(center, space-between, 60px);
+  }
+
+  &__right {
+    @include flex(center, space-between, 40px);
+    @include respond(lg) {
+      display: none;
+    }
+  }
+
+  &__right--mobile {
+    display: none;
+    @include respond(lg) {
+      @include flex(center, space-between, 20px);
+    }
+  }
+
+  &__logo {
+    img {
+      @media (max-width: 660px) {
+        width: 100px;
+        height: 43px;
+      }
+    }
+  }
+
+  &__location {
+    @include respond(lg) {
+      display: none;
+    }
+  }
+
+  &__location--mobile {
+    display: none;
+    @include respond(lg) {
+      display: block;
+    }
+  }
+
+  &__communication {
+    @include flex(center, space-between, 20px);
+  }
+
+  &__communication--mobile {
+    display: none;
+    @include respond(lg) {
+      width: calc(100% + 40px);
+      @include flex(center, space-between, 20px);
+      padding: 0px 20px 20px;
+      border-bottom: 2px solid $gray-line;
+    }
+
+    @include respond(sm) {
+      width: calc(100% + 20px);
+      justify-content: center;
+      padding-top: 10px;
+      padding-bottom: 0;
+      margin-top: -10px;
+      border-top: 2px solid $gray-line;
+      border-bottom: none;
+    }
+  }
+
+  &__communication--menu {
+    display: none;
+    @include respond(lg) {
+      @include flex(center, center, 20px);
+      max-width: 100%;
+      width: calc(100% - 40px);
+      position: absolute;
+      top: -100%;
+      left: 50%;
+      transform: translate(-50%, 20px);
+      transition: $transition;
+      z-index: -1;
+      opacity: 0;
+
+      &.is-active {
+        top: 100%;
+        opacity: 1;
+      }
+
+      &::after {
+        content: "";
+        width: calc(100% + 40px);
+        height: calc(100% + 40px);
+        background-color: $white;
+        position: absolute;
+        top: -20px;
+        left: -20px;
+        border-bottom: 2px solid $main-green;
+        z-index: -1;
+      }
+    }
+
+    @include respond(sm) {
+      width: calc(100% - 20px);
+      transform: translate(-50%, 10px);
+      &::after {
+        width: calc(100% + 20px);
+        height: calc(100% + 20px);
+        top: -10px;
+        left: -10px;
+      }
+    }
+
+    .header__contacts {
+      @include respond(lg) {
+        @include flex(center, center, 20px);
+      }
+      @include respond(sm) {
+        flex-direction: column;
+        gap: 5px;
+      }
+    }
+  }
+
+  &__contacts {
+    @include flex(center, space-between, 5px, column);
+    &--phone {
+      font-family: $font-family;
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 140%;
+      color: $blk;
+      transition: $transition;
+      &:hover {
+        color: $main-green;
+      }
+    }
+  }
+
+  &__socials {
+    @include flex(center, space-between, 10px);
+  }
+
+  &__cta {
+    @include flex(center, space-between, 10px, column);
+    max-width: 220px;
+    margin-inline: auto;
+    @include respond(lg) {
+      width: 100%;
+    }
+  }
+
+  &__cta--mobile {
+    display: none;
+    @include respond(lg) {
+      @include flex(center, space-between, 10px, column);
+    }
+  }
+
+  &__schedule {
+    @include flex(center, center, 10px);
+    font-family: $font-family;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 140%;
+    color: $blk;
+    .schedule__label {
+      font-weight: 600;
+    }
+  }
+
+  &__auth {
+    max-width: 260px;
+    width: 100%;
+    @include flex(center, flex-end);
+    @include respond(xl) {
+      max-width: 46px;
+    }
+    @include respond(lg) {
+      max-width: 100%;
+      height: 100%;
+      justify-content: center;
+      align-items: start;
+    }
+  }
+
+  &__actions {
+    @include flex(center, space-between, 15px);
+    .actions__item {
+      img {
+        @media (max-width: 660px) {
+          width: 24px;
+          height: 24px;
+        }
+      }
+      &--menu {
+        img {
+          @media (max-width: 660px) {
+            width: 30px;
+            height: 24px;
+          }
+        }
+      }
+      &--search {
+        display: none;
+        @include respond(sm) {
+          display: block;
+        }
+      }
+    }
+  }
+
+  .location {
+    position: relative;
+    &__icon {
+      position: absolute;
+      top: 50%;
+      left: -20px;
+      transform: translateY(-50%);
+    }
+    &__metro {
+      display: block;
+      font-family: $font-family;
+      font-weight: 600;
+      font-size: 16px;
+      line-height: 140%;
+      color: $blk;
+    }
+
+    &__address {
+      display: block;
+      font-family: $font-family;
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 140%;
+      color: $blk;
+    }
+  }
+
+  .socials {
+    &__item {
+      transition: $transition;
+      &:hover {
+        transform: scale(1.1);
+      }
+    }
+  }
+
+  .search {
+    max-width: 260px;
+    width: 100%;
+    @include flex(center, space-between, 10px);
+    background: $gray-line;
+    border-radius: 100px;
+    position: relative;
+    @include respond(lg) {
+      max-width: 280px;
+    }
+    @include respond(sm) {
+      max-width: 100%;
+    }
+    &__input {
+      width: calc(100% - 35px);
+      height: 40px;
+      padding: 9px 15px;
+      font-family: $font-family;
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 140%;
+      color: $blk;
+      &::placeholder {
+        color: $gray;
+      }
+    }
+
+    &__button {
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+  }
+
+  .header__search--mobile {
+    display: none;
+    @include respond(lg) {
+      max-width: 280px;
+      width: 100%;
+      @include flex(center, space-between, 10px);
+    }
+    @include respond(sm) {
+      max-width: 100%;
+      width: calc(100% - 20px);
+      position: absolute;
+      top: -100%;
+      left: 50%;
+      transform: translate(-50%, 10px);
+      transition: $transition;
+      z-index: -1;
+      opacity: 0;
+
+      &.is-active {
+        top: 100%;
+        opacity: 1;
+      }
+
+      &::after {
+        content: "";
+        width: calc(100% + 20px);
+        height: calc(100% + 20px);
+        background-color: $white;
+        position: absolute;
+        top: -10px;
+        left: -10px;
+        border-bottom: 2px solid $main-green;
+        z-index: -1;
+      }
+    }
+  }
+
+  .header__search-sm--mobile {
+    @include respond(lg) {
+      display: none;
+    }
+    @include respond(sm) {
+      display: block;
+    }
+  }
+
+  .nav {
+    max-width: 828px;
+    width: 100%;
+
+    @include respond(xl) {
+      max-width: 560px;
+    }
+
+    &__list {
+      width: 100%;
+      @include flex(center, space-between, 20px);
+
+      @include respond(lg) {
+        @include flex(flex-start, space-between, 13px, column);
+      }
+    }
+
+    &__item {
+      position: relative;
+      &--active {
+        .nav-link {
+          color: $main-green;
+        }
+      }
+
+      &::after {
+        content: "";
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        border-bottom: 2px solid $main-green;
+        transform: scaleX(0);
+        transform-origin: right;
+        transition: $transition;
+      }
+
+      &:hover {
+        &::after {
+          transform: scaleX(1);
+          transform-origin: left;
+        }
+      }
+    }
+
+    &__link {
+      font-family: $font-family;
+      font-weight: 500;
+      font-size: 16px;
+      line-height: 140%;
+      color: $blk;
+      transition: $transition;
+      &:hover {
+        color: $main-green;
+      }
+    }
+  }
+
+  .auth {
+    &__link {
+      max-width: 220px;
+      @include flex(center, center, 1px, column);
+      font-family: $font-family;
+      font-weight: 500;
+      font-size: 16px;
+      line-height: 140%;
+      color: $main-green;
+      @include respond(lg) {
+        @include flex(center, center, 10px);
+        background: $gray-line;
+        border-radius: 100px;
+        padding: 8px 44px;
+        line-height: 100%;
+        img {
+          width: 24px;
+          height: 24px;
+        }
+      }
+      &--text {
+        @include respond(lg) {
+          display: none;
+        }
+      }
+      &-text--mobile {
+        display: none;
+        @include respond(lg) {
+          display: block;
+        }
+      }
+    }
+  }
+
+  .button {
+    &--green {
+      min-width: 220px;
+      @include respond(xl) {
+        height: 40px;
+        min-width: 100%;
+      }
+    }
+  }
+}

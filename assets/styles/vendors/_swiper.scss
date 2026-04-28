@@ -1,0 +1,66 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.swiper {
+  &-pagination {
+    @include flex(center, center, 10px);
+    .swiper-pagination-bullet {
+      width: 14px;
+      height: 14px;
+      background: $gray;
+      opacity: 1;
+      margin: 0 !important;
+      &-active {
+        background: $main-green;
+      }
+    }
+  }
+}
+
+.swiper-navigation {
+  @include flex(center, flex-start, 20px);
+
+  &__arrow {
+    &--prev {
+      &.swiper-button-disabled {
+        svg {
+          path {
+            fill: #a1a1a1;
+          }
+        }
+      }
+    }
+
+    &--next {
+      &.swiper-button-disabled {
+        svg {
+          path {
+            fill: #a1a1a1;
+          }
+        }
+      }
+    }
+  }
+
+  &__fraction {
+    font-family: $font-family;
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 140%;
+    color: $main-green;
+  }
+}
+
+.swiper.swiper-initialized {
+  cursor: grab;
+  img {
+    cursor: grab;
+  }
+}
+
+.swiper.swiper-initialized:active {
+  cursor: grabbing;
+  img {
+    cursor: grabbing;
+  }
+}

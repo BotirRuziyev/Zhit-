@@ -1,0 +1,116 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.promotions {
+  padding-top: 265px;
+
+  @include respond(lg) {
+    padding-top: 156px;
+  }
+
+  @media (max-width: 660px) {
+    padding-top: 95px;
+  }
+
+  &-appointment {
+    margin-bottom: 120px;
+
+    @include respond(lg) {
+      margin-bottom: 80px;
+    }
+
+    @include respond(sm) {
+      margin-bottom: 100px;
+    }
+  }
+
+  &__title {
+    margin-bottom: 60px;
+
+    @media (max-width: 660px) {
+      margin-bottom: 40px;
+    }
+  }
+
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+
+    @media (max-width: 1400px) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    @media (max-width: 650px) {
+      grid-template-columns: repeat(1, 1fr);
+    }
+
+    @include respond(sm) {
+      gap: 20px;
+    }
+  }
+  .promo-card {
+    background: $light-bg-f2;
+    border-radius: 10px;
+    @include flex(flex-start, space-between, 0, column);
+    &__image {
+      width: 100%;
+    }
+    &__img {
+      width: 100%;
+    }
+
+    &__content {
+      @include flex(stretch, space-between, 20px, column);
+      height: 100%;
+      padding: 20px;
+
+      @include respond(md) {
+        padding: 20px 10px;
+      }
+    }
+
+    &__title {
+      margin-bottom: 10px;
+      font-family: $font-family;
+      font-weight: 500;
+      font-size: 26px;
+      line-height: 140%;
+      color: $blk;
+
+      @include respond(xs) {
+        font-size: 20px;
+      }
+    }
+
+    &__subtitle,
+    &__description,
+    &__info,
+    &__date {
+      display: block;
+      font-family: $font-family;
+      font-weight: 400;
+      font-size: 20px;
+      line-height: 140%;
+      color: $blk;
+      @include respond(xs) {
+        font-size: 18px;
+      }
+    }
+
+    &__subtitle {
+      font-weight: 500;
+    }
+
+    &__date {
+      font-weight: 600;
+    }
+
+    &__footer {
+      @include flex(stretch, space-between, 20px, column);
+    }
+
+    &__button {
+      max-width: 100%;
+    }
+  }
+}

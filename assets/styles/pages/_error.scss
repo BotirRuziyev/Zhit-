@@ -1,0 +1,70 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.error-404 {
+  padding: 345px 0 120px;
+
+  @include respond(lg) {
+    padding: 275px 0 120px;
+  }
+
+  @include respond(sm) {
+    padding: 195px 0 60px;
+  }
+
+  &__container {
+    max-width: 630px;
+  }
+
+  &__content {
+    @include flex(center, center, 0px, column);
+  }
+
+  &__subtitle {
+    margin-bottom: 40px;
+    font-family: $font-family;
+    font-weight: 500;
+    font-size: 26px;
+    line-height: 140%;
+    text-align: center;
+    color: $main-green;
+
+    @include respond(sm) {
+      margin-bottom: 20px;
+    }
+  }
+
+  &__image {
+    margin-bottom: 40px;
+
+    @include respond(sm) {
+      margin-bottom: 20px;
+    }
+
+    img {
+      max-width: 100%;
+    }
+  }
+
+  &__description {
+    margin-bottom: 60px;
+    font-family: $font-family;
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 140%;
+    text-align: center;
+    color: $main-green;
+    @include respond(sm) {
+      margin-bottom: 40px;
+    }
+
+    @include respond(sm) {
+      font-size: 18px;
+    }
+  }
+
+  &__actions {
+    max-width: 340px;
+    width: 100%;
+  }
+}

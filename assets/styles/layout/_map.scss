@@ -1,0 +1,84 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.contacts__map {
+  max-width: 100%;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  border: 2px solid $main-green;
+  border-radius: 10px;
+  overflow: hidden;
+  background: $light-bg-f2;
+  isolation: isolate;
+
+  ymaps[class*="copyrights-pane"],
+  ymaps[class*="map-copyrights-promo"],
+  ymaps[class*="gotoymaps"] {
+    display: none !important;
+  }
+
+  @include respond(xl) {
+    min-height: 472px;
+  }
+  @include respond(lg) {
+    min-height: 460px;
+  }
+  @include respond(sm) {
+    min-height: 428px;
+  }
+  @include respond(xs) {
+    min-height: 402px;
+  }
+  &-inner {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.clinic-marker {
+  position: relative;
+  width: 82px;
+  height: 104px;
+
+  &__label {
+    position: absolute;
+    left: 60px;
+    top: calc(50% + 12.5px);
+    padding: 1px 5px;
+    background: $white;
+    border-radius: 4px;
+    font-family: $font-family;
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 140%;
+    color: $blk;
+    white-space: nowrap;
+    pointer-events: none;
+
+    @media (max-width: 1400px) {
+      font-size: 18px;
+    }
+
+    @include respond(xl) {
+      font-size: 20px;
+    }
+    @include respond(sm) {
+      font-size: 18px;
+      left: 55px;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clinic-marker__pin,
+  .clinic-marker__pin::after {
+    transition: none;
+  }
+
+  .clinic-marker__pin:hover {
+    transform: none;
+  }
+}

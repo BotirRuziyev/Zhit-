@@ -1,0 +1,1096 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.hero {
+  &__slide {
+    padding: 380px 0 360px;
+    position: relative;
+
+    @include respond(lg) {
+      padding: 215px 0 175px;
+    }
+
+    @include respond(sm) {
+      padding: 130px 0 110px;
+    }
+  }
+
+  &__content {
+    position: relative;
+    z-index: 2;
+    max-width: 710px;
+    width: 100%;
+    margin-inline: 0;
+  }
+
+  &__title {
+    margin-bottom: 20px;
+    font-family: $font-family;
+    font-weight: 400;
+    font-size: 50px;
+    line-height: 120%;
+    color: $blk;
+
+    @include respond(xs) {
+      font-size: 26px;
+    }
+  }
+
+  &__text {
+    margin-bottom: 60px;
+    font-family: $font-family;
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 140%;
+    color: $blk;
+
+    @include respond(xs) {
+      font-size: 18px;
+    }
+  }
+
+  &__actions {
+    @include flex(center, flex-start, 30px);
+
+    @media (max-width: 650px) {
+      flex-direction: column;
+      gap: 20px;
+    }
+  }
+
+  &__image {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: -1;
+
+    @include respond(md) {
+      &::before {
+        content: "";
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0) 12%,
+          rgba(255, 255, 255, 0.4) 33%,
+          rgba(255, 255, 255, 0.4) 66%,
+          rgba(255, 255, 255, 0) 76%
+        );
+        position: absolute;
+        top: 0;
+        left: 0;
+      }
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+
+      @include respond(md) {
+        object-position: calc(50% - 250px);
+      }
+    }
+  }
+
+  &__pagination {
+    max-width: 1800px;
+    justify-content: flex-start;
+    bottom: 300px !important;
+    left: 50% !important;
+    transform: translateX(-50%);
+    padding: 0 20px;
+
+    @include respond(lg) {
+      bottom: 125px !important;
+    }
+
+    @media (max-width: 650px) {
+      justify-content: center;
+    }
+
+    @include respond(sm) {
+      bottom: 60px !important;
+    }
+  }
+}
+
+.programs,
+.services {
+  padding: 120px 0 0;
+
+  @include respond(sm) {
+    padding-top: 120px;
+  }
+
+  &__title {
+    margin-bottom: 60px;
+    @include respond(xl) {
+      text-align: center;
+    }
+
+    @include respond(sm) {
+      margin-bottom: 40px;
+    }
+  }
+
+  &__list {
+    @media (max-width: 650px) {
+      margin-left: -20px;
+      margin-right: -20px;
+      padding: 0 20px;
+    }
+
+    @include respond(xs) {
+      margin-left: -10px;
+      margin-right: -10px;
+      padding: 0 10px;
+    }
+    .swiper-wrapper {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 40px;
+
+      @include respond(xl) {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      @media (max-width: 650px) {
+        display: flex;
+        gap: 0;
+      }
+    }
+  }
+  .card {
+    &:hover {
+      img {
+        transform: scale(1.1);
+      }
+    }
+    &__image {
+      margin-bottom: 20px;
+      border-radius: 10px;
+      overflow: hidden;
+
+      img {
+        max-width: 100%;
+        width: 100%;
+        border-radius: 10px;
+        transition: $transition;
+      }
+    }
+
+    &__title {
+      margin-bottom: 40px;
+      font-family: $font-family;
+      font-weight: 500;
+      font-size: 26px;
+      line-height: 140%;
+      text-align: center;
+      color: $blk;
+
+      @include respond(xl) {
+        margin-bottom: 20px;
+      }
+
+      @include respond(xs) {
+        font-size: 18px;
+      }
+    }
+
+    &__button {
+      max-width: 300px;
+      margin-inline: auto;
+      @include respond(xl) {
+        max-width: 100%;
+      }
+    }
+  }
+}
+.services {
+  padding-top: 180px;
+}
+
+.doctors {
+  padding-top: 180px;
+  position: relative;
+  z-index: 2;
+
+  @include respond(sm) {
+    padding-top: 120px;
+  }
+
+  .bg-image {
+    max-width: calc(50% - 20px);
+    position: absolute;
+    top: 250px;
+    left: 0;
+    z-index: -1;
+    img {
+      max-width: 100%;
+    }
+    @include respond(md) {
+      top: 225px;
+      left: -100px;
+      img {
+        max-width: 860px;
+        height: auto;
+      }
+    }
+
+    @include respond(sm) {
+      top: 180px;
+      left: -40px;
+      img {
+        max-width: 360px;
+        height: auto;
+      }
+    }
+  }
+
+  &__head {
+    @include flex(flex-end, space-between, 30px);
+    margin-bottom: 60px;
+    @include respond(sm) {
+      margin-bottom: 40px;
+    }
+  }
+
+  &__info {
+    max-width: 795px;
+  }
+
+  &__title {
+    margin-bottom: 20px;
+  }
+  &__slider {
+    margin-bottom: 60px;
+    @media (max-width: 1500px) {
+      overflow: visible;
+    }
+
+    @include respond(md) {
+      margin-bottom: 40px;
+    }
+  }
+
+  &__slide {
+    height: 100%;
+  }
+
+  &__nav {
+    position: relative;
+    z-index: 2;
+    @include respond(lg) {
+      display: none;
+    }
+  }
+
+  &__nav--mobile {
+    display: none;
+    @include respond(lg) {
+      @include flex(center, center, 20px);
+      margin-bottom: 60px;
+    }
+
+    @include respond(sm) {
+      display: none;
+    }
+  }
+
+  &__footer {
+    @include flex(center, center);
+  }
+  .doctor-card {
+    background: $light-bg-f2;
+    border-radius: 10px;
+    min-height: 100%;
+    &__image {
+      img {
+        max-width: 100%;
+        width: 100%;
+        border-radius: 10px 10px 0 0;
+      }
+    }
+
+    &__body {
+      padding: 20px;
+      @include respond(sm) {
+        padding: 20px 10px;
+      }
+    }
+
+    &__name {
+      margin-bottom: 20px;
+      font-family: $font-family;
+      font-weight: 500;
+      font-size: 20px;
+      line-height: 140%;
+      color: $main-green;
+    }
+    &__position {
+      &--lable {
+        @include respond(md) {
+          display: block;
+        }
+      }
+    }
+
+    &__position,
+    &__experience {
+      margin-bottom: 20px;
+      font-family: $font-family;
+      font-weight: 400;
+      font-size: 20px;
+      line-height: 140%;
+      color: $blk;
+      @include respond(xs) {
+        font-size: 18px;
+      }
+      &--lable {
+        font-weight: 600;
+      }
+    }
+
+    &__degree {
+      margin-bottom: 40px;
+      font-family: $font-family;
+      font-weight: 400;
+      font-size: 20px;
+      line-height: 140%;
+      color: $main-green;
+      @include respond(xs) {
+        font-size: 18px;
+      }
+    }
+
+    &__button {
+      max-width: 100%;
+    }
+  }
+}
+
+.reviews {
+  position: relative;
+  padding: 0 0 180px;
+  @media (max-width: 1650px) {
+    padding-top: 180px;
+  }
+  @include respond(xl) {
+    overflow: hidden;
+  }
+  @include respond(sm) {
+    padding: 120px 0;
+  }
+  .bg-image {
+    max-width: calc(50% - 20px);
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    z-index: 1;
+    img {
+      max-width: 100%;
+    }
+    @include respond(xl) {
+      display: none;
+    }
+  }
+
+  &__container {
+    position: relative;
+    z-index: 2;
+  }
+
+  &__inner {
+    @include flex(stretch, space-between, 30px);
+    @include respond(xl) {
+      flex-direction: column;
+      gap: 0;
+    }
+  }
+
+  &__content {
+    max-width: 720px;
+    @include flex(flex-start, flex-end, 0, column);
+    position: relative;
+    z-index: 2;
+    @include respond(xl) {
+      max-width: 100%;
+      align-items: center;
+    }
+  }
+
+  &__title {
+    width: 100%;
+    margin-bottom: 60px;
+
+    @include respond(sm) {
+      margin-bottom: 40px;
+    }
+  }
+
+  &__meta {
+    @include flex(flex-start, space-between, 30px);
+    margin-top: 40px;
+    margin-bottom: 150px;
+
+    @media (max-width: 1650px) {
+      flex-direction: column;
+    }
+
+    @include respond(xl) {
+      margin-bottom: 60px;
+    }
+
+    @include respond(sm) {
+      margin: 20px 0;
+    }
+  }
+
+  &__text {
+    margin-bottom: 20px;
+    &:nth-child(3) {
+      margin-bottom: 0;
+    }
+  }
+
+  &__more {
+    @include flex(center, center, 20px);
+    margin-top: 12px;
+    white-space: nowrap;
+    font-family: $font-family;
+    font-weight: 500;
+    font-size: 18px;
+    line-height: 140%;
+    color: $main-green;
+    transition: $transition;
+
+    @include respond(md) {
+      display: none;
+    }
+
+    @include respond(xs) {
+      font-size: 14px;
+      img {
+        width: 21px;
+        height: 15px;
+      }
+    }
+
+    &:hover {
+      .more-icon {
+        transform: rotate(-45deg);
+      }
+    }
+
+    .more-icon {
+      transition: $transition;
+      transform-origin: center;
+    }
+  }
+
+  &__more--mobile {
+    display: none;
+    @include respond(md) {
+      @include flex(center, center, 20px);
+      margin-top: 70px;
+    }
+
+    @include respond(sm) {
+      margin-top: 40px;
+      gap: 10px;
+    }
+  }
+
+  &__rating {
+    img {
+      @include respond(sm) {
+        width: 200px;
+        height: 88px;
+      }
+    }
+  }
+
+  &__nav {
+    @include respond(xl) {
+      display: none;
+    }
+  }
+
+  &__nav--mobile {
+    display: none;
+    position: relative;
+    z-index: 2;
+    @include respond(xl) {
+      display: flex;
+      justify-content: center;
+      margin-top: 60px;
+    }
+  }
+
+  &__slider--container {
+    max-width: calc(50% + 130px);
+    @include respond(xl) {
+      max-width: calc(100% + 10px);
+      width: calc(100% + 10px);
+      margin-left: -5px;
+    }
+  }
+
+  &__slider {
+    width: 100%;
+    margin: 0;
+    padding: 28% 0 17%;
+
+    @include respond(xl) {
+      padding: 17% 0 20%;
+    }
+
+    @include respond(sm) {
+      padding-bottom: 22%;
+    }
+
+    @include respond(xs) {
+      padding: 19.2% 0 31%;
+    }
+
+    .swiper-wrapper {
+      align-items: center;
+    }
+  }
+
+  &__slide {
+    filter: blur(2px);
+    transition: $transition;
+
+    img {
+      max-width: 100%;
+      width: 100%;
+      transform: scale(1);
+      transform-origin: right;
+      transition: $transition;
+      border-radius: 10px;
+    }
+    &.swiper-slide-active,
+    &.swiper-slide-next + &.swiper-slide {
+      img {
+        transform-origin: left;
+        transform: scale(1.27);
+        @include respond(xl) {
+          transform: scale(1.44);
+        }
+      }
+    }
+
+    &.swiper-slide-next + &.swiper-slide {
+      img {
+        transform-origin: right;
+      }
+    }
+
+    &.swiper-slide-next {
+      filter: blur(0px);
+      z-index: 2;
+      img {
+        transform: scale(1.52);
+        transform-origin: center;
+
+        @include respond(xl) {
+          transform: scale(1.645);
+        }
+
+        @include respond(xs) {
+          transform: scale(1.9);
+        }
+      }
+    }
+  }
+
+  &__image {
+    width: 100%;
+
+    img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 10px;
+    }
+  }
+}
+
+.founder {
+  padding: 60px 0;
+  background: url("/assets/images/founder-bg.webp") no-repeat right/cover;
+  background-position: calc(100% + 100px);
+
+  @include respond(md) {
+    background: url("/assets/images/founder-planshet-bg.webp") no-repeat
+      center/cover;
+  }
+
+  @include respond(sm) {
+    background: url("/assets/images/founder-mobile-bg.webp") no-repeat
+      center/cover;
+    padding: 40px 0 20px;
+  }
+
+  &__inner {
+    @include flex(flex-start, space-between, 40px);
+
+    @include respond(xl) {
+      flex-direction: column;
+      gap: 60px;
+    }
+
+    @include respond(sm) {
+      gap: 40px;
+    }
+  }
+
+  &__media {
+    flex: 1;
+    width: 100%;
+    img {
+      width: 100%;
+    }
+  }
+
+  &__image {
+    max-width: 100%;
+    img {
+      width: 100%;
+      border-radius: 10px;
+    }
+  }
+
+  &__content {
+    flex: 1;
+  }
+
+  &__label {
+    display: block;
+    margin-bottom: 20px;
+    font-family: $font-family;
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 140%;
+    color: $blk;
+    @include respond(sm) {
+      margin-bottom: 10px;
+      font-size: 18px;
+    }
+  }
+
+  &__title {
+    margin-bottom: 60px;
+    font-family: $font-family;
+    font-weight: 400;
+    font-size: 50px;
+    line-height: 120%;
+    color: $blk;
+    @include respond(sm) {
+      margin-bottom: 40px;
+      font-size: 26px;
+    }
+  }
+
+  &__text {
+    @include flex(flex-start, flex-start, 20px, column);
+    margin-bottom: 40px;
+    font-family: $font-family;
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 140%;
+    color: $blk;
+    @include respond(sm) {
+      font-size: 18px;
+    }
+  }
+
+  &__paragraph {
+    &:nth-child(3) {
+      max-width: 750px;
+    }
+    &:nth-child(4) {
+      max-width: 710px;
+    }
+  }
+
+  &__footer {
+    @include flex(flex-end, flex-end, 20px, column);
+  }
+
+  &__signature {
+    max-width: 710px;
+    margin-bottom: 115px;
+    font-family: $font-family;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 140%;
+    text-align: right;
+    color: $blk;
+
+    @media (max-width: 1400px) {
+      margin-bottom: 60px;
+    }
+
+    @include respond(sm) {
+      margin-bottom: 40px;
+    }
+  }
+
+  &__button {
+    max-width: 400px;
+    @include respond(xl) {
+      margin-inline: auto;
+    }
+  }
+}
+
+.license {
+  padding-top: 180px;
+  position: relative;
+
+  @include respond(sm) {
+    padding-top: 120px;
+  }
+
+  &__inner {
+    @include flex(stretch, space-between, 120px);
+    background: linear-gradient(45deg, #045750 0%, rgba(0, 107, 99, 0.5) 100%);
+    border-radius: 10px;
+    padding: 60px 110px;
+
+    @media (max-width: 1650px) {
+      padding: 60px;
+      gap: 60px;
+    }
+
+    @media (max-width: 1400px) {
+      flex-direction: column;
+      gap: 80px;
+    }
+
+    @include respond(lg) {
+      background: linear-gradient(
+        90deg,
+        #045750 0%,
+        rgba(0, 107, 99, 0.5) 100%
+      );
+      padding: 60px 20px;
+      gap: 60px;
+    }
+    @include respond(sm) {
+      padding: 40px 20px;
+      gap: 40px;
+    }
+    @include respond(xs) {
+      padding: 40px 10px;
+    }
+  }
+
+  &__content {
+    max-width: 820px;
+    flex: 1;
+  }
+
+  &__title {
+    margin-bottom: 60px;
+    @include respond(sm) {
+      margin-bottom: 40px;
+    }
+  }
+
+  &__text {
+    margin-bottom: 20px;
+    @include respond(sm) {
+      margin-bottom: 40px;
+    }
+  }
+
+  &__number {
+    @include flex(center, flex-start, 10px);
+    margin-bottom: 20px;
+    font-family: $font-family;
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 140%;
+    color: $white;
+    @media (max-width: 760px) {
+      flex-direction: column;
+      align-items: start;
+    }
+    @include respond(xs) {
+      font-size: 18px;
+    }
+    strong {
+      font-weight: 600;
+    }
+  }
+
+  &__actions {
+    @include flex(center, flex-start, 40px);
+    @media (max-width: 1400px) {
+      display: none;
+    }
+    &--mobile {
+      display: none;
+      @media (max-width: 1400px) {
+        display: flex;
+        justify-content: center;
+      }
+      @include respond(sm) {
+        flex-direction: column;
+        gap: 20px;
+      }
+    }
+  }
+
+  &__button {
+    @include respond(sm) {
+      max-width: 100%;
+    }
+    &.button--outline {
+      border-color: $white;
+      background: transparent;
+      color: $white;
+      &:hover {
+        background: $gray-line;
+        color: $main-green;
+      }
+    }
+  }
+
+  &__media {
+    max-width: 600px;
+    width: 100%;
+    position: relative;
+    @include flex(center, flex-end);
+
+    @media (max-width: 1400px) {
+      max-width: 768px;
+      margin-inline: auto;
+    }
+
+    @include respond(lg) {
+      max-width: calc(100% - 90px);
+    }
+
+    @include respond(sm) {
+      max-width: 100%;
+    }
+  }
+
+  &__image {
+    border-radius: 9px;
+    transition: $transition;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    @media (max-width: 1400px) {
+      position: static;
+      transform: translateY(0);
+    }
+    a {
+      width: 100%;
+    }
+    img {
+      max-width: 100%;
+    }
+    &--secondary {
+      max-width: 354px;
+      width: 100%;
+      right: 0;
+      @media (max-width: 1400px) {
+        max-width: calc(50%);
+        order: 2;
+      }
+
+      &:hover {
+        max-width: 410px;
+        z-index: 2;
+        @media (max-width: 1400px) {
+          max-width: calc(50% + 60px);
+          margin-left: -80px;
+        }
+        @include respond(sm) {
+          max-width: calc(50%);
+        }
+      }
+
+      &:hover ~ .license__image--main {
+        max-width: 354px;
+        z-index: 1;
+        @media (max-width: 1400px) {
+          max-width: calc(50% + 20px);
+          margin-right: 0;
+        }
+        @include respond(sm) {
+          max-width: calc(50% + 60px);
+          margin-right: 20px;
+        }
+      }
+    }
+    &--main {
+      max-width: 410px;
+      width: 100%;
+      left: 0;
+      z-index: 2;
+      @media (max-width: 1400px) {
+        max-width: calc(50% + 60px);
+        order: 1;
+        margin-right: -60px;
+      }
+    }
+  }
+}
+
+.contacts {
+  padding: 260px 0 120px;
+
+  @include respond(xl) {
+    padding: 180px 0 80px;
+  }
+  @include respond(sm) {
+    padding: 120px 0 60px;
+  }
+
+  &__inner {
+    @include flex(stretch, space-between, 40px);
+
+    @media (max-width: 1400px) {
+      gap: 20px;
+    }
+
+    @include respond(xl) {
+      flex-direction: column;
+      gap: 40px;
+    }
+
+    @include respond(sm) {
+      gap: 20px;
+    }
+  }
+
+  &__content {
+    max-width: 100%;
+    width: 100%;
+    border: 2px solid $main-green;
+    border-radius: 10px;
+    background: $white;
+    padding: 60px 110px;
+    @include respond(xl) {
+      padding: 60px;
+    }
+
+    @include respond(lg) {
+      padding: 60px 20px;
+    }
+
+    @include respond(sm) {
+      padding: 40px 20px 20px;
+    }
+    @include respond(xs) {
+      padding: 40px 10px 20px;
+    }
+  }
+
+  &__title {
+    margin-bottom: 60px;
+    @include respond(sm) {
+      margin-bottom: 40px;
+    }
+  }
+
+  &__block {
+    margin-bottom: 20px;
+  }
+
+  &__item {
+    @include flex(center, flex-start, 10px);
+    &:last-child {
+      @include flex(flex-start, flex-start, 0, column);
+      margin-top: 20px;
+    }
+  }
+
+  &__label {
+    font-family: $font-family;
+    font-weight: 600;
+    font-size: 20px;
+    line-height: 140%;
+    color: $blk;
+    @include respond(xs) {
+      font-size: 18px;
+    }
+  }
+
+  &__value {
+    font-family: $font-family;
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 140%;
+    color: $blk;
+    color: $blk;
+    @include respond(xs) {
+      font-size: 18px;
+    }
+  }
+
+  &__phones {
+    @include flex(center, flex-start, 20px);
+    margin-bottom: 20px;
+  }
+
+  &__email {
+    border-bottom: 2px solid $main-green;
+    font-family: $font-family;
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 140%;
+    color: $main-green;
+    transition: $transition;
+    @include respond(xs) {
+      font-size: 18px;
+    }
+
+    &:hover {
+      color: #033733;
+      border-color: #033733;
+    }
+  }
+  .phones {
+    &__icons {
+      @include flex(center, flex-start, 10px);
+    }
+
+    &__message--link {
+      transition: $transition;
+
+      &:hover {
+        transform: scale(1.1);
+      }
+    }
+
+    &__link {
+      display: block;
+      font-family: $font-family;
+      font-weight: 400;
+      font-size: 20px;
+      line-height: 140%;
+      color: $blk;
+      transition: $transition;
+      @include respond(xs) {
+        font-size: 18px;
+      }
+
+      &:hover {
+        color: #033733;
+      }
+    }
+  }
+}
